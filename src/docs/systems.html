@@ -1,0 +1,45 @@
+---
+layout: docs
+title: 支援機種
+description: PoniaEmu 支援的二十一種復古機種與使用的核心：FC、SFC、N64、GameCube、PS1、PSP、Dreamcast、Saturn、Game Boy 系列、街機、DOS 等，以及各平台的提供情形。
+lead: 二十多種機種，各使用哪個核心、哪些平台有提供，一張表看完。
+---
+<table>
+  <thead><tr><th>機種</th><th>核心</th><th>Android 64 位</th><th>Android 32 位</th><th>Linux ARM 64 位</th><th>Linux ARM 32 位</th><th>Linux x86_64</th></tr></thead>
+  <tbody>
+    <tr><td>任天堂 FC／Famicom</td><td>FCEUmm</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Game Boy／Game Boy Color</td><td>Gambatte</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Game Boy Advance</td><td>mGBA</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>任天堂 DS</td><td>melonDS DS</td><td>✔</td><td>melonDS</td><td>✔</td><td>DeSmuME 2015</td><td>✔</td></tr>
+    <tr><td>超級任天堂／Super Famicom</td><td>Snes9x</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>任天堂 64</td><td>Mupen64Plus-Next</td><td>✔</td><td>✔</td><td>✔</td><td>—</td><td>✔</td></tr>
+    <tr><td>任天堂 GameCube</td><td>Dolphin</td><td>✔</td><td>—</td><td>✔</td><td>—</td><td>✔</td></tr>
+    <tr><td>Sega Genesis／Mega Drive、Master System</td><td>Genesis Plus GX</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Sega Saturn</td><td>YabaSanshiro</td><td>✔</td><td>✔</td><td>✔</td><td>—</td><td>✔</td></tr>
+    <tr><td>Sega Dreamcast</td><td>Flycast</td><td>✔</td><td>✔</td><td>✔</td><td>—</td><td>✔</td></tr>
+    <tr><td>NEC PC Engine／TurboGrafx-16</td><td>Mednafen PCE Fast</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Sony PlayStation</td><td>PCSX ReARMed</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Sony PSP</td><td>PPSSPP</td><td>✔</td><td>✔</td><td>✔</td><td>—</td><td>✔</td></tr>
+    <tr><td>Neo Geo、CPS-1、CPS-2 等 FBNeo 街機</td><td>FBNeo</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>街機（MAME）</td><td>MAME</td><td>✔</td><td>✔</td><td>✔</td><td>MAME 2003-Plus</td><td>✔</td></tr>
+    <tr><td>Atari 2600</td><td>Stella</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Atari 5200</td><td>a5200</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Atari 7800</td><td>ProSystem</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>PICO-8</td><td>fake-08、retro8</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>Apple II</td><td>AppleWin</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+    <tr><td>DOS</td><td>DOSBox Pure</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  </tbody>
+</table>
+<p class="muted">✔ ＝ 提供，使用第二欄的核心。寫出核心名稱 ＝ 該平台改用這個核心。— ＝ 該平台不提供（介面會隱藏）。</p>
+
+<h2>注意事項</h2>
+<ul>
+  <li><strong>不附帶任何遊戲或 BIOS。</strong>請使用你自己合法取得的 ROM。部分機種（例如 Sega Saturn）需要 BIOS，放在 ROM 旁邊的 <code>BIOS</code> 資料夾即可，詳見 <a href="{{p}}docs/roms-bios/">ROM 與 BIOS 資料夾</a>。</li>
+  <li><strong>核心第一次使用時才下載：</strong>體積小、授權寬鬆的核心直接附在安裝包裡，其餘的核心會在你第一次啟動需要它的遊戲時才下載。授權為非商用的核心（Snes9x、Genesis Plus GX、FBNeo、MAME 2003-Plus）不放進安裝包，第一次使用時會先詢問是否下載。</li>
+  <li><strong>操作方式一致：</strong>熱鍵、按鍵配置和暫停選單由 PoniaEmu 統一處理，見<a href="{{p}}docs/controls/">手把操作</a>。</li>
+  <li><strong>Linux 32 位 ARM：</strong>只提供在 RK3288 等級開發板上能流暢執行的機種。Nintendo 64、Dreamcast、PSP、Saturn、GameCube 與完整版 MAME 都不提供。</li>
+  <li><strong>Android 32 位：</strong>不提供 GameCube，因為 Dolphin 沒有 32 位 ARM 的 JIT。</li>
+  <li><strong>所有平台都不支援：</strong>Ports（用各自指令啟動的 PC／Linux 遊戲）、PS2、PS3、PS Vita、Wii、Wii U、3DS、Switch、Xbox 與 Xbox 360。</li>
+  <li><strong>3D 機種看裝置效能：</strong>N64、Dreamcast、GameCube 等對顯示晶片要求較高，入門等級的裝置可能不夠流暢。</li>
+</ul>
+<p class="muted">這份清單隨版本更新，實際以最新版為準。</p>

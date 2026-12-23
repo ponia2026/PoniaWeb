@@ -1,0 +1,34 @@
+{
+  "tagline": "復古遊戲模擬器與工具",
+  "description": "Ponia 是一套復古遊戲工具：PoniaEmu 全能模擬器（二十多種機種），以及 PoniaMDM 遊戲資料轉換工具。支援 Android 與 Linux。",
+  "title_sep": "｜",
+  "ui": {
+    "skip": "跳到主要內容", "home_aria": "首頁", "main_menu": "主選單", "lang_switch": "切換語言",
+    "coming": "即將推出", "theme": "切換深淺色", "menu_open": "開啟選單", "menu_close": "關閉選單",
+    "accent": "主題色", "accent_pick": "選擇主題色", "home": "首頁", "breadcrumb": "麵包屑",
+    "docs_toc": "文件目錄", "ad": "廣告位",
+    "footer_blurb": "復古遊戲的模擬器與工具。本站不提供 ROM 與 BIOS。",
+    "footer_product": "產品", "footer_docs": "文件", "footer_about": "關於",
+    "download": "下載",
+    "studio": "Equuleus Works 小馬工作室",
+    "privacy": "隱私權政策", "contact": "聯絡我們", "source": "原始碼（GitHub）",
+    "disclaimer": "Ponia 為獨立專案，與任何遊戲機或遊戲廠商無關。文中提及的機種名稱與商標，歸各自所有人所有。Ponia 不提供也不鼓勵取得非法的 ROM 與 BIOS。",
+    "accent_names": {"": "Ponia 粉紅", "blue": "海藍", "violet": "紫羅蘭", "gold": "金黃", "amber": "琥珀", "rose": "玫瑰", "teal": "湖水", "slate": "石墨"}
+  },
+  "nav": {
+    "product": {"label": "產品"},
+    "docs": {"label": "文件"},
+    "about": {"label": "關於"},
+    "poniaemu": {"label": "PoniaEmu", "desc": "全能模擬器"},
+    "poniamdm": {"label": "PoniaMDM", "desc": "遊戲資料轉換工具（Windows）"},
+    "poniagdb": {"label": "PoniaGDB", "desc": "懷舊遊戲資料庫（規劃中）"},
+    "poniaos": {"label": "PoniaOS", "desc": "像遊戲主機的系統（規劃中）"},
+    "getting-started": {"label": "快速開始", "desc": "下載、安裝、準備資料夾"},
+    "systems": {"label": "支援機種", "desc": "二十多種機種一覽"},
+    "roms-bios": {"label": "ROM 與 BIOS", "desc": "資料夾怎麼放"},
+    "controls": {"label": "手把操作", "desc": "按鍵對應與熱鍵"},
+    "poniamdm-help": {"label": "PoniaMDM 說明", "desc": "轉換工具的使用方式"},
+    "faq": {"label": "常見問題", "desc": "裝置、授權、疑難排解"},
+    "changelog": {"label": "更新紀錄", "desc": "每個版本更新了什麼"}
+  }
+}

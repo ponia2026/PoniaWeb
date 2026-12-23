@@ -1,0 +1,36 @@
+name: Build and deploy ponia.org
+
+# Manual trigger (the "Run workflow" button) or a push to main. No schedule:
+# this repo only rebuilds when someone asks it to.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # --fetch asks GitHub for PoniaEmu's latest stable release tag and uses
+      # it as the version shown on the site; it never edits site.json. If the
+      # request fails (offline runner, rate limit) the build still succeeds
+      # using the version number committed in site.json.
+      - name: Build site
+        run: python build.py --fetch --prod
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 3e7e0da269bac7916847b8d664b30982
+          command: pages deploy dist --project-name=ponia

@@ -1,0 +1,6 @@
+dist/
+output/
+preview/
+__pycache__/
+*.pyc
+.cache/

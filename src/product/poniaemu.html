@@ -1,0 +1,56 @@
+---
+layout: product
+title: PoniaEmu
+description: PoniaEmu 是全能復古遊戲模擬器，內建二十多種機種的模擬核心，支援 Android 與 Linux，不需要 RetroArch。
+lead: 全能的復古遊戲模擬器。不用 RetroArch，裝好就能玩。
+---
+<div class="btn-row" style="margin-top:0">
+  <a class="btn btn--primary" href="{{p}}download/">下載最新版（v{{version}}）</a>
+  <a class="btn" href="{{link:emu}}" rel="noopener">GitHub 原始碼</a>
+  <a class="btn" href="{{p}}docs/getting-started/">快速開始</a>
+</div>
+
+<h2>它是什麼</h2>
+<p>PoniaEmu 是一個全能模擬器，以 Pegasus Frontend 為基礎，改用 Qt 6 重新打造。從挑選遊戲到開始玩，都在同一個程式裡完成，中間不會跳去別的程式。</p>
+
+<h2>畫面預覽</h2>
+<figure class="shot">
+  <img src="/assets/img/systemview-{{lang}}.webp" width="1920" height="1080" alt="PoniaEmu" loading="lazy" decoding="async">
+  <figcaption>PoniaEmu 的機種選擇畫面，介面支援九種語言。</figcaption>
+</figure>
+
+<h2>主要特色</h2>
+<ul>
+  <li><strong>全能模擬器：</strong>內建多種機種的模擬核心，不必另外安裝 RetroArch。</li>
+  <li><strong>二十多種機種：</strong>家用機、掌機、街機都有，完整清單見<a href="{{p}}docs/systems/">支援機種</a>。</li>
+  <li><strong>手把操作：</strong>為大螢幕設計，不需要滑鼠鍵盤。</li>
+  <li><strong>九種語言：</strong>介面可切換英文、簡繁中文、西班牙文、葡萄牙文、俄文、日文、法文、德文。</li>
+  <li><strong>主題與資料格式相容 Pegasus：</strong>既有主題可以載入，Pegasus 遊戲包加入資料夾時會自動轉換。</li>
+</ul>
+
+<h2>1.1.0 新功能</h2>
+<ul>
+  <li><strong>自動更新：</strong>啟動時自動檢查新版本，顯示更新內容，一個步驟完成下載與安裝。</li>
+  <li><strong>Pegasus 遊戲包直接用：</strong>加入 ROM 資料夾時，遊戲清單會自動轉成 PoniaEmu 格式，不必先執行 PoniaMDM。</li>
+  <li><strong>可關閉預覽影片：</strong>新增「自動播放遊戲預覽影片」開關，關閉後瀏覽遊戲更快。</li>
+</ul>
+
+<h2>支援平台與下載檔案</h2>
+<table>
+  <thead><tr><th>平台</th><th>適用裝置</th><th>檔案</th></tr></thead>
+  <tbody>
+    <tr><td>Android 64 位</td><td>Android 6.0 以上的手機、平板、電視盒子</td><td><code>…_v8a.apk</code></td></tr>
+    <tr><td>Android 32 位</td><td>較舊的 32 位裝置</td><td><code>…_v7a.apk</code></td></tr>
+    <tr><td>Linux x86_64</td><td>一般電腦</td><td><code>…linux-x86_64.tar.gz</code></td></tr>
+    <tr><td>Linux arm64</td><td>64 位 ARM 小電腦、掌機</td><td><code>…linux-arm64.tar.gz</code></td></tr>
+    <tr><td>Linux armhf</td><td>32 位 ARM 小電腦</td><td><code>…linux-armhf.tar.gz</code></td></tr>
+  </tbody>
+</table>
+<p class="notice">每個版本都附有 <code>SHA256SUMS.txt</code>，下載後可以核對檔案是否完整。Windows 版目前還在規劃中。</p>
+
+<h2>注意事項</h2>
+<ul>
+  <li>Ponia 不附 ROM 與 BIOS，請自行以合法方式取得，放法見<a href="{{p}}docs/roms-bios/">ROM 與 BIOS 資料夾</a>。</li>
+  <li>3D 機種（如 GameCube、Dreamcast、N64）對顯示晶片要求較高，入門等級的裝置可能不夠流暢。</li>
+  <li>遇到問題請到 <a href="{{link:emu_issues}}" rel="noopener">GitHub Issues</a> 回報。</li>
+</ul>

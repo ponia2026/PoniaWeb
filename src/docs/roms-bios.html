@@ -1,0 +1,37 @@
+---
+layout: docs
+title: ROM 與 BIOS 資料夾
+description: PoniaEmu 的 Ponia.Roms 資料夾怎麼放：每個機種一個資料夾、BIOS 放在 BIOS 子資料夾，以及街機與 Atari 的特殊規則。
+lead: 資料夾放對，遊戲清單就會自動長出來。
+---
+<h2>基本結構</h2>
+<p>在儲存空間（內建、SD 卡或隨身碟都可以）建立 <code>Ponia.Roms</code>，底下<strong>每個機種一個資料夾</strong>，遊戲放進對應的資料夾：</p>
+<pre><code>Ponia.Roms/
+├─ BIOS/                BIOS 檔案（不是遊戲，請勿當作合集）
+├─ FC/
+│   ├─ metadata.ponia.txt
+│   └─ （遊戲檔案）
+├─ SFC/
+├─ GBA/
+├─ PS1/
+├─ DC/
+├─ MAME/
+└─ FBNeo/</code></pre>
+
+<h2>規則</h2>
+<ul>
+  <li><strong>一個資料夾就是一個機種：</strong>資料夾名稱會當成機種的判斷依據，建議使用常見簡稱，如 <code>DC</code>、<code>SS</code>、<code>NGC</code>、<code>PS1</code>、<code>PSP</code>。</li>
+  <li><strong>街機按引擎分：</strong>放在 <code>MAME</code>、<code>FBNeo</code>（以及修改版各自的資料夾），遊戲類型寫在資料裡的類型欄位，不另外拆資料夾。</li>
+  <li><strong>Atari 是例外：</strong>2600、5200、7800 合併成一個 <code>ATARI</code> 合集，每個遊戲在資料裡標明自己屬於哪個機種。</li>
+  <li><strong>遊戲資料檔：</strong>每個資料夾可放 <code>metadata.ponia.txt</code> 記錄遊戲名稱、簡介與圖片，可用 <a href="{{p}}product/poniamdm/">PoniaMDM</a> 自動產生。</li>
+</ul>
+
+<h2>BIOS 怎麼放</h2>
+<ul>
+  <li>統一放在 <code>Ponia.Roms/BIOS</code>，PoniaEmu 啟動遊戲時會自動讓核心找到它們。</li>
+  <li>BIOS 放在唯讀的 SD 卡也可以。</li>
+  <li>街機的 BIOS 壓縮檔（例如 Neo Geo 的 <code>neogeo.zip</code>）直接放在 <code>BIOS</code> 資料夾最上層。</li>
+  <li>街機的版本要與核心相符，過舊或過新的 BIOS 包可能缺少檔案而無法啟動。</li>
+</ul>
+
+<p class="notice">Ponia 不提供 ROM 與 BIOS，請自行以合法方式取得。</p>

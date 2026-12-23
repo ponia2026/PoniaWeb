@@ -1,0 +1,213 @@
+{
+  "name": "Ponia",
+  "url": "https://ponia.org",
+  "version": "1.1.0",
+  "adsense_client": "",
+  "ad_slots": {
+    "home_mid": "",
+    "article_end": "",
+    "footer_banner": ""
+  },
+  "links_note": "全站所有 PoniaEmu / PoniaMDM 連結都從這裡讀取（頁面寫 {{link:鍵名}}）。日後要把連結從 GitHub 改成 ponia.org，只改這裡的值再重建即可。",
+  "links": {
+    "emu": "https://github.com/ponia2026/PoniaEmu",
+    "emu_releases": "https://github.com/ponia2026/PoniaEmu/releases/latest",
+    "emu_issues": "https://github.com/ponia2026/PoniaEmu/issues",
+    "mdm": "https://github.com/ponia2026/PoniaMDM",
+    "mdm_releases": "https://github.com/ponia2026/PoniaMDM/releases/latest",
+    "mdm_issues": "https://github.com/ponia2026/PoniaMDM/issues"
+  },
+  "x_default": "en",
+  "accents": [
+    {
+      "id": "blue",
+      "light": "#2d69de",
+      "strong": "#154fc3",
+      "dark": "#75a9ff"
+    },
+    {
+      "id": "violet",
+      "light": "#774cd5",
+      "strong": "#6231ba",
+      "dark": "#af97ff"
+    },
+    {
+      "id": "gold",
+      "light": "#f0bc12",
+      "strong": "#d6a200",
+      "dark": "#fdca3a",
+      "on": "#2b1d00"
+    },
+    {
+      "id": "amber",
+      "light": "#aa5300",
+      "strong": "#903b00",
+      "dark": "#fb9d59"
+    },
+    {
+      "id": "rose",
+      "light": "#bd1c6b",
+      "strong": "#a10055",
+      "dark": "#fb85b1"
+    },
+    {
+      "id": "teal",
+      "light": "#008093",
+      "strong": "#00697b",
+      "dark": "#52cae0"
+    },
+    {
+      "id": "slate",
+      "light": "#3b495b",
+      "strong": "#273445",
+      "dark": "#b1bfd1"
+    }
+  ],
+  "nav": [
+    {
+      "key": "product",
+      "path": "product/",
+      "children": [
+        {
+          "key": "poniaemu",
+          "path": "product/poniaemu/",
+          "icon": "E"
+        },
+        {
+          "key": "poniamdm",
+          "path": "product/poniamdm/",
+          "icon": "M"
+        },
+        {
+          "key": "poniagdb",
+          "path": "product/poniagdb/",
+          "icon": "G"
+        },
+        {
+          "key": "poniaos",
+          "path": "product/poniaos/",
+          "icon": "O"
+        }
+      ]
+    },
+    {
+      "key": "docs",
+      "path": "docs/",
+      "children": [
+        {
+          "key": "getting-started",
+          "path": "docs/getting-started/",
+          "icon": "1"
+        },
+        {
+          "key": "systems",
+          "path": "docs/systems/",
+          "icon": "2"
+        },
+        {
+          "key": "roms-bios",
+          "path": "docs/roms-bios/",
+          "icon": "3"
+        },
+        {
+          "key": "controls",
+          "path": "docs/controls/",
+          "icon": "4"
+        },
+        {
+          "key": "poniamdm-help",
+          "path": "docs/poniamdm/",
+          "icon": "5"
+        },
+        {
+          "key": "faq",
+          "path": "docs/faq/",
+          "icon": "6"
+        },
+        {
+          "key": "changelog",
+          "path": "docs/changelog/",
+          "icon": "7"
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "path": "about/"
+    }
+  ],
+  "languages": [
+    {
+      "code": "zh-TW",
+      "dir": "",
+      "prefix": "/",
+      "label": "繁體中文",
+      "hreflang": "zh-Hant",
+      "locale": "zh_TW"
+    },
+    {
+      "code": "en",
+      "dir": "en",
+      "prefix": "/en/",
+      "label": "English",
+      "hreflang": "en",
+      "locale": "en_US"
+    },
+    {
+      "code": "zh-CN",
+      "dir": "zh-cn",
+      "prefix": "/zh-cn/",
+      "label": "简体中文",
+      "hreflang": "zh-Hans",
+      "locale": "zh_CN"
+    },
+    {
+      "code": "es",
+      "dir": "es",
+      "prefix": "/es/",
+      "label": "Español",
+      "hreflang": "es",
+      "locale": "es_ES"
+    },
+    {
+      "code": "pt",
+      "dir": "pt",
+      "prefix": "/pt/",
+      "label": "Português",
+      "hreflang": "pt",
+      "locale": "pt_BR"
+    },
+    {
+      "code": "ru",
+      "dir": "ru",
+      "prefix": "/ru/",
+      "label": "Русский",
+      "hreflang": "ru",
+      "locale": "ru_RU"
+    },
+    {
+      "code": "ja",
+      "dir": "ja",
+      "prefix": "/ja/",
+      "label": "日本語",
+      "hreflang": "ja",
+      "locale": "ja_JP"
+    },
+    {
+      "code": "fr",
+      "dir": "fr",
+      "prefix": "/fr/",
+      "label": "Français",
+      "hreflang": "fr",
+      "locale": "fr_FR"
+    },
+    {
+      "code": "de",
+      "dir": "de",
+      "prefix": "/de/",
+      "label": "Deutsch",
+      "hreflang": "de",
+      "locale": "de_DE"
+    }
+  ]
+}

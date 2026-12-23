@@ -1,0 +1,32 @@
+---
+layout: page
+title: 下載
+description: 下載 PoniaEmu（Android、Linux）與 PoniaMDM（Windows）。選擇適合你裝置的版本，並附安裝與檔案核對說明。
+lead: 選擇你的裝置，下載最新版。
+ads: no
+---
+<h2>PoniaEmu 全能模擬器 <span class="dl-ver" data-ver="ponia2026/PoniaEmu">v{{version}}</span></h2>
+<div class="dl-grid">
+  <div class="dl-card" data-card="android64"><h3>Android 64 位 <span class="badge dl-rec" hidden>推薦給你</span></h3><p>Android 6.0 以上的手機、平板、電視盒子。近年的 Android 裝置幾乎都是 64 位。</p><span class="muted" data-size></span><a class="btn" href="{{link:emu_releases}}" data-repo="ponia2026/PoniaEmu" data-asset="_v8a.apk" rel="noopener">下載 APK（v8a）</a></div>
+  <div class="dl-card" data-card="android32"><h3>Android 32 位</h3><p>較舊的 32 位 Android 裝置。</p><span class="muted" data-size></span><a class="btn" href="{{link:emu_releases}}" data-repo="ponia2026/PoniaEmu" data-asset="_v7a.apk" rel="noopener">下載 APK（v7a）</a></div>
+  <div class="dl-card" data-card="linux-x86"><h3>Linux x86_64 <span class="badge dl-rec" hidden>推薦給你</span></h3><p>一般的 64 位電腦。</p><span class="muted" data-size></span><a class="btn" href="{{link:emu_releases}}" data-repo="ponia2026/PoniaEmu" data-asset="linux-x86_64.tar.gz" rel="noopener">下載 tar.gz</a></div>
+  <div class="dl-card" data-card="linux-arm64"><h3>Linux ARM 64 位</h3><p>64 位 ARM 的小電腦、電視盒子、掌機。</p><span class="muted" data-size></span><a class="btn" href="{{link:emu_releases}}" data-repo="ponia2026/PoniaEmu" data-asset="linux-arm64.tar.gz" rel="noopener">下載 tar.gz</a></div>
+  <div class="dl-card" data-card="linux-armhf"><h3>Linux ARM 32 位</h3><p>32 位 ARM 的小電腦（armhf）。部分機種不提供，見<a href="{{p}}docs/systems/">支援機種</a>。</p><span class="muted" data-size></span><a class="btn" href="{{link:emu_releases}}" data-repo="ponia2026/PoniaEmu" data-asset="linux-armhf.tar.gz" rel="noopener">下載 tar.gz</a></div>
+</div>
+<p class="muted">不確定選哪個？看<a href="{{p}}docs/getting-started/">快速開始</a>。Windows 版 PoniaEmu 還在規劃中。</p>
+
+<h2>PoniaMDM 遊戲資料轉換工具 <span class="dl-ver" data-ver="ponia2026/PoniaMDM">v1.0.0</span></h2>
+<div class="dl-grid">
+  <div class="dl-card" data-card="mdm"><h3>Windows 綠色版 <span class="badge dl-rec" hidden>推薦給你</span></h3><p>Windows 10／11。解壓縮就能用，不需要安裝。</p><span class="muted" data-size></span><a class="btn" href="{{link:mdm_releases}}" data-repo="ponia2026/PoniaMDM" data-asset="PoniaMDM-portable.zip" rel="noopener">下載 zip</a></div>
+</div>
+<p class="muted">使用方式見 <a href="{{p}}docs/poniamdm/">PoniaMDM 使用說明</a>。</p>
+
+<h2>下載前後該知道的事</h2>
+<ul>
+  <li><strong>檔案放在 GitHub：</strong>按下按鈕會從 GitHub 的 Releases 下載，版本號與檔案大小會自動讀取最新的。讀取不到時，按鈕會帶你到最新版頁面，一樣能下載。</li>
+  <li><strong>核對檔案：</strong>每個版本附有 <code>SHA256SUMS.txt</code>，可以用來確認下載的檔案完整、沒被改過。</li>
+  <li><strong>Android 安裝：</strong>系統若詢問是否允許安裝未知來源的應用程式，請允許。</li>
+  <li><strong>不含 ROM 與 BIOS：</strong>請自行以合法方式取得，放法見<a href="{{p}}docs/roms-bios/">ROM 與 BIOS 資料夾</a>。</li>
+  <li><strong>授權：</strong>PoniaMDM 的授權與第三方元件聲明見<a href="{{p}}about/poniamdm-notice/">授權與聲明</a>。</li>
+</ul>
+<script src="/assets/js/download.js?v={{assetver}}" defer></script>

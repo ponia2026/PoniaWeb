@@ -1,0 +1,41 @@
+---
+layout: product
+title: PoniaMDM
+description: PoniaMDM（Ponia Metadata Manager）是 Windows 綠色版工具，把 Pegasus、EmuELEC 或自訂資料夾的遊戲資料，轉成 Ponia 的 metadata.ponia.txt。
+lead: 把你整理好的遊戲資料，一鍵轉成 Ponia 能讀的格式。
+---
+<div class="btn-row" style="margin-top:0">
+  <a class="btn btn--primary" href="{{p}}download/">下載最新版</a>
+  <a class="btn" href="{{link:mdm}}" rel="noopener">GitHub 原始碼</a>
+</div>
+
+<h2>它做什麼</h2>
+<p>PoniaMDM 會讀取你現有的遊戲資料，在原本的資料旁邊寫出 <code>metadata.ponia.txt</code>。原本的檔案、圖片與 ROM 都不會被修改；重新執行時，只會覆蓋它自己寫出的檔案，按下「刪除資料」也只會刪除它寫出的檔案。</p>
+
+<h2>支援的資料來源</h2>
+<table>
+  <thead><tr><th>來源</th><th>讀取的檔案</th></tr></thead>
+  <tbody>
+    <tr><td>Pegasus Frontend</td><td><code>metadata.pegasus.txt</code></td></tr>
+    <tr><td>EmuELEC／EmulationStation</td><td><code>gamelist.xml</code></td></tr>
+    <tr><td>自訂的 ROM 資料夾</td><td>掃描資料夾，依檔名推測遊戲資訊</td></tr>
+  </tbody>
+</table>
+
+<p>完整的操作說明請看 <a href="{{p}}docs/poniamdm/">PoniaMDM 使用說明</a>。</p>
+
+<h2>怎麼使用（Windows 綠色版）</h2>
+<ol class="steps">
+  <li><strong>下載並解壓縮</strong>到任何地方，不需要安裝。</li>
+  <li><strong>執行 PoniaMDM.exe</strong>。它使用 Windows 內建的 WebView2，沒有的話會改用預設瀏覽器開啟。</li>
+  <li><strong>選擇資料來源與資料夾</strong>，按下轉換。</li>
+  <li><strong>把整個資料夾交給 PoniaEmu</strong>，遊戲清單就會出現。</li>
+</ol>
+<p class="muted">需要 Windows 10 或 11。設定會存在程式旁邊的 <code>_internal</code> 資料夾裡，整個資料夾搬走設定也跟著走。</p>
+
+<h2>進階：命令列</h2>
+<p>會寫腳本的人，也可以直接用命令列轉換：</p>
+<pre><code>python3 -m ponia_mdm convert pegasus &lt;roms 資料夾&gt;
+python3 -m ponia_mdm convert emuelec &lt;roms 資料夾&gt;
+python3 -m ponia_mdm convert folder &lt;roms 資料夾&gt;</code></pre>
+<p>也可以在沒有視窗的環境執行 <code>python3 -m ponia_mdm.app --headless --lan</code>，再用瀏覽器連上來操作。詳情請看 <a href="{{link:mdm}}" rel="noopener">GitHub</a> 上的說明。</p>

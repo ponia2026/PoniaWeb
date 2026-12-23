@@ -1,0 +1,35 @@
+---
+layout: docs
+title: 快速開始
+description: 十分鐘上手 PoniaEmu：下載對應平台的檔案、安裝、準備 Ponia.Roms 資料夾，開始玩復古遊戲。
+lead: 從下載到玩第一個遊戲，照著做就可以。
+---
+<ol class="steps">
+  <li><strong>下載</strong>
+    到<a href="{{p}}download/">下載頁</a>，挑選適合你裝置的檔案：
+    Android 64 位選 <code>_v8a.apk</code>、32 位選 <code>_v7a.apk</code>；Linux 依處理器選 <code>x86_64</code>、<code>arm64</code> 或 <code>armhf</code> 的 <code>.tar.gz</code>。
+    不確定的話，近年的 Android 裝置幾乎都是 64 位。
+  </li>
+  <li><strong>安裝</strong>
+    Android：開啟下載的 APK 安裝，系統若詢問是否允許安裝未知來源的應用程式，請允許。
+    Linux：解壓縮 <code>.tar.gz</code>，執行資料夾裡的主程式。
+  </li>
+  <li><strong>準備遊戲資料夾</strong>
+    建立一個名為 <code>Ponia.Roms</code> 的資料夾，每個機種一個子資料夾，把遊戲放進去；BIOS 放在 <code>Ponia.Roms/BIOS</code>。
+    細節請看 <a href="{{p}}docs/roms-bios/">ROM 與 BIOS 資料夾</a>。
+  </li>
+  <li><strong>整理遊戲資料（選用）</strong>
+    如果你原本就用 Pegasus，加入資料夾時遊戲清單會自動轉換；如果是 EmuELEC 或自己整理的資料夾，可以用 <a href="{{p}}product/poniamdm/">PoniaMDM</a> 把資料轉成 Ponia 格式，遊戲名稱與封面就會一併帶過來。
+  </li>
+  <li><strong>開始玩</strong>
+    開啟 PoniaEmu，指向 <code>Ponia.Roms</code>，選一個遊戲就可以開始。部分機種第一次玩時需要先取得對應的核心，請保持網路連線。
+  </li>
+</ol>
+
+<p class="notice">下載後可以用同一頁的 <code>SHA256SUMS.txt</code> 核對檔案是否完整。Ponia 不附 ROM 與 BIOS，請自行以合法方式取得。</p>
+
+<h2>下一步</h2>
+<ul>
+  <li><a href="{{p}}docs/systems/">支援機種</a>：確認你想玩的機種有沒有支援。</li>
+  <li><a href="{{p}}docs/faq/">常見問題</a>：遇到狀況先來這裡看看。</li>
+</ul>

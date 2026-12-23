@@ -1,0 +1,59 @@
+---
+layout: docs
+title: PoniaMDM 使用說明
+description: PoniaMDM 使用說明：三個分頁（Pegasus、EmuELEC、自訂）、轉換步驟、選項、狀態說明、需要檢查的檔案，以及常見問題排除。
+lead: 把你現有的遊戲資料，轉成 Ponia 能讀的 metadata.ponia.txt。
+---
+<p>PoniaMDM 會在你現有的資料旁邊寫出 Ponia 的遊戲資料（<code>metadata.ponia.txt</code>）。你原本的檔案、圖片、影片與 ROM 都<strong>不會被修改</strong>。</p>
+
+<h2>三個分頁</h2>
+<table>
+  <thead><tr><th>分頁</th><th>讀取</th><th>寫出</th></tr></thead>
+  <tbody>
+    <tr><td>Pegasus</td><td>每個機種資料夾裡的 <code>metadata.pegasus.txt</code></td><td>同一個資料夾裡的 <code>metadata.ponia.txt</code></td></tr>
+    <tr><td>EmuELEC</td><td>每個機種資料夾裡的 <code>gamelist.xml</code></td><td>同一個資料夾裡的 <code>metadata.ponia.txt</code>，圖片維持在原位置引用</td></tr>
+    <tr><td>自訂</td><td>你自己整理的任何 ROM 資料夾</td><td>每個有遊戲的資料夾裡的 <code>metadata.ponia.txt</code></td></tr>
+  </tbody>
+</table>
+
+<h2>基本使用</h2>
+<ol class="steps">
+  <li><strong>選分頁、選資料夾</strong>按「瀏覽」選擇，或直接輸入路徑。</li>
+  <li><strong>設定該分頁的選項</strong>（見下方說明）。</li>
+  <li><strong>按「開始」</strong>狀態卡片會顯示寫出了什麼，以及需要你看一下的項目。</li>
+  <li><strong>之後想調整</strong>可以按「再次轉換」；想清掉就按「刪除資料」，只會刪除這個工具寫出的檔案。</li>
+</ol>
+<p class="notice">再次轉換只會覆蓋這個工具自己寫出的檔案。你自己手寫的 <code>metadata.ponia.txt</code> 不會被動到，也不會被刪除。</p>
+
+<h2>選項</h2>
+<ul>
+  <li><strong>輸出為繁體中文</strong>（僅中文介面）：把名稱與簡介從簡體轉成繁體。檔名與路徑不會被更動。</li>
+  <li><strong>無法判斷的街機 romset 歸入</strong>（僅自訂分頁）：只含晶片檔的 zip 無法分辨是 MAME 還是 FBNeo，這個選項決定它們要歸到哪個合集。</li>
+</ul>
+
+<h2>狀態說明</h2>
+<table>
+  <thead><tr><th>狀態</th><th>意思</th></tr></thead>
+  <tbody>
+    <tr><td>就緒</td><td>還沒有寫出任何資料，或該分頁閒置中</td></tr>
+    <tr><td>已轉換</td><td>資料夾裡已有這個工具寫出的 Ponia 資料</td></tr>
+    <tr><td>資料離線</td><td>讀不到資料夾（例如隨身碟被拔掉）。不會修改任何東西，接回後就會恢復</td></tr>
+  </tbody>
+</table>
+
+<h2>自訂分頁：需要檢查的檔案</h2>
+<p>無法有把握判斷機種的檔案，會列在狀態卡片裡。請選好機種（修改版請勾選「修改版」），再按「再次轉換」，你的選擇會依資料夾記住。機種不明的檔案不會被寫出。</p>
+
+<h2>檔案與選單</h2>
+<ul>
+  <li><strong>檔案 &gt; 儲存／開啟檔案：</strong>把每個分頁最近使用的資料夾與選項存成一個檔案，之後可以讀回來。</li>
+  <li>程式也會自己記住上次使用的資料夾。</li>
+  <li>設定存在 <code>PoniaMDM.exe</code> 旁邊的 <code>_internal</code> 資料夾；刪除裡面的 <code>PoniaMDM.settings.json</code> 就能重設。</li>
+  <li><strong>說明 &gt; 首頁／版權：</strong>開啟專案頁面。</li>
+</ul>
+
+<h2>疑難排解</h2>
+<ul>
+  <li><strong>出現「Failed to load Python DLL … another program is using this file」：</strong>通常是防毒軟體正在掃描剛解壓縮的檔案。等幾秒鐘再啟動一次，或把程式資料夾加入信任清單。</li>
+</ul>
+<p class="muted">想了解 Ponia 資料格式的細節，請看 <a href="{{link:mdm}}" rel="noopener">GitHub 上的專案說明</a>。</p>
