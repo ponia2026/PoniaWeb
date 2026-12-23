@@ -1,4 +1,4 @@
-/* Ponia 官網共用腳本：深淺色、主題色、下拉選單、手機漢堡選單 */
+/* Ponia site shared script: light/dark, accent color, dropdown menus, mobile hamburger menu */
 (function () {
   var root = document.documentElement;
 
@@ -34,7 +34,7 @@
   document.addEventListener("click", function (e) {
     var t = e.target;
 
-    // 手動選過語言就記起來，之後進站不再依瀏覽器語言自動導向
+    // Remember a manually chosen language so later visits are not redirected by browser language
     var lg = t.closest(".menu__lang[lang]");
     if (lg) store("lang", lg.getAttribute("lang"));
 
@@ -66,7 +66,7 @@
       var item = menuBtn.parentElement;
       var willOpen = !item.classList.contains("is-open");
       closeMenus(item);
-      if (willOpen && !item.closest(".site-nav")) setNav(false);   // 開語言/調色盤時收起漢堡選單
+      if (willOpen && !item.closest(".site-nav")) setNav(false);   // Close the hamburger menu when the language/palette menu opens
       item.classList.toggle("is-open", willOpen);
       menuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
       return;

@@ -5,7 +5,7 @@ from opencc import OpenCC
 root = Path(__file__).resolve().parent.parent
 seg = json.loads((root / "translate" / "segments.json").read_text("utf-8"))
 cc = OpenCC("tw2sp")
-# 大陸用語修正：OpenCC 不會把「手把」換成「手柄」
+# Mainland wording fixes (OpenCC leaves some Taiwan-specific terms unconverted)
 FIX = {
     "手把": "手柄", "机种": "游戏机", "仿真": "模拟",
     "原代码": "源代码", "接口": "界面",
@@ -16,7 +16,7 @@ FIX = {
     "个人化": "个性化", "本机保存空间": "本地存储空间", "保存空间": "存储空间",
     "自订": "自定义", "隐私权": "隐私", "添加「自动播放": "新增「自动播放", "清单": "列表", "信任列表": "白名单", "重设": "重置",
 }
-# 整句改寫（編號對應 translate/segments.json）
+# Whole-sentence rewrites (ids refer to translate/segments.json)
 OVERRIDE = {"408": "PoniaEmu 的游戏机选择界面，支持九种界面语言。"}
 def conv(s):
     s = cc.convert(s)
@@ -24,7 +24,7 @@ def conv(s):
         s = s.replace(a, b)
     return s
 out = {k: OVERRIDE.get(k) or conv(v) for k, v in seg.items()}
-# 少數需要人工修正的地方
+# A few spots that need manual correction
 fix = {"｜": "｜"}
 (root / "translate" / "zh-CN.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), "utf-8")
 print(len(out), "segments")

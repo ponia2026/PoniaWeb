@@ -7,7 +7,7 @@ W, H = 1200, 630
 bg = Image.new("RGB", (W, H), "#fbf7f2")
 px = bg.load()
 for y in range(H):
-    for x in range(W):          # 左上米白 → 右下淡粉紅的漸層
+    for x in range(W):          # gradient from off-white (top left) to light pink (bottom right)
         t = (x / W * 0.6 + y / H * 0.4)
         px[x, y] = (int(251 + (255 - 251) * t), int(247 - (247 - 214) * t), int(242 - (242 - 222) * t))
 d = ImageDraw.Draw(bg)

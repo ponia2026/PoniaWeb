@@ -1,5 +1,5 @@
-/* 下載頁：向 GitHub 讀取最新版本，把每個下載按鈕換成實際檔案連結。
-   讀取失敗（網路、次數限制）時，按鈕維持原本的「最新版頁面」連結，不影響下載。 */
+/* Download page: read the latest release from GitHub and turn each download button into a direct file link.
+   If the read fails (network, rate limit), the buttons keep their original "latest release page" link, so downloads are unaffected. */
 (function () {
   var ua = navigator.userAgent || "";
   var rec = /Android/i.test(ua) ? "android64" : /Windows/i.test(ua) ? "mdm" : /Linux|X11/i.test(ua) ? "linux-x86" : "";

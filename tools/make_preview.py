@@ -25,8 +25,8 @@ def oklch(L, C, h):
     return "#%02x%02x%02x" % tuple(round(min(1, max(0, f(v))) * 255) for v in rgb)
 
 
-# 每個主題色只給色相與亮度/彩度：同一組亮度讓七色看起來一樣「重」
-ACC = {  # id: (L, C, hue, 深色模式 L, C)
+# Each accent color gives only hue and lightness/chroma: one shared lightness makes all seven look equally heavy
+ACC = {  # id: (L, C, hue, dark-mode L, C)
     "blue": (0.55, 0.19, 262, 0.74, 0.15), "violet": (0.54, 0.20, 293, 0.74, 0.15),
     "gold": (0.82, 0.165, 88, 0.86, 0.16), "amber": (0.54, 0.14, 55, 0.78, 0.14),
     "rose": (0.53, 0.20, 358, 0.76, 0.15), "teal": (0.55, 0.10, 212, 0.78, 0.11),
@@ -116,7 +116,7 @@ def copy_variant(name):
     for f in dst.rglob("*.html"):
         t = f.read_text("utf-8")
         t = re.sub(r'''(href|src)="/(?!/)''', lambda m: '%s="/preview/%s/' % (m.group(1), name), t)
-        t = re.sub(r"<script>\(function\(\)\{try\{\nvar ua=.*?\}catch\(e\)\{\}\}\)\(\)</script>\n", "", t, flags=re.S)  # 語言自動導向
+        t = re.sub(r"<script>\(function\(\)\{try\{\nvar ua=.*?\}catch\(e\)\{\}\}\)\(\)</script>\n", "", t, flags=re.S)  # language auto-redirect
         if name == "new":
             t = re.sub(r"<style>:root\[data-accent=.*?</style>", lambda m: accent_style(), t, flags=re.S)
         f.write_text(t, "utf-8")
