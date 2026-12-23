@@ -454,5 +454,8 @@
 "453": "Les nouveautés de chaque version",
 "454": "Les nouveautés de chaque version de PoniaEmu, réunies ici.",
 "455": "Les nouveautés de chaque version stable sont listées ici.",
-"456": "Les versions antérieures seront ajoutées progressivement ; pour les notes complètes (y compris les corrections), voir <a href='{{link:emu_releases}}' rel='noopener'>GitHub Releases</a>."
+"456": "Les versions antérieures seront ajoutées progressivement ; pour les notes complètes (y compris les corrections), voir <a href='{{link:emu_releases}}' rel='noopener'>GitHub Releases</a>.",
+"457": "Les notes complètes de chaque version (y compris les corrections) sont sur <a href='{{link:emu_releases}}' rel='noopener'>GitHub Releases</a>.",
+"458": "Nouveautés",
+"459": "Pour les nouveautés des versions précédentes, voir les <a href='{{p}}docs/changelog/'>nouveautés</a>."
 }

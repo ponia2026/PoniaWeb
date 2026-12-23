@@ -454,5 +454,8 @@
 "453": "每個版本更新了什麼",
 "454": "PoniaEmu 每個版本更新了什麼，完整紀錄都在這裡。",
 "455": "每個正式版的新功能整理在這裡。",
-"456": "更早版本的紀錄會陸續補上；完整內容（含修復項目）請見 <a href=\"{{link:emu_releases}}\" rel=\"noopener\">GitHub Releases</a>。"
+"456": "更早版本的紀錄會陸續補上；完整內容（含修復項目）請見 <a href=\"{{link:emu_releases}}\" rel=\"noopener\">GitHub Releases</a>。",
+"457": "每個版本的完整內容（含修復項目）請見 <a href=\"{{link:emu_releases}}\" rel=\"noopener\">GitHub Releases</a>。",
+"458": "新功能",
+"459": "更早版本的更新內容請見<a href=\"{{p}}docs/changelog/\">更新紀錄</a>。"
 }

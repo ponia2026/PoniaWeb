@@ -21,6 +21,15 @@ PROD = "--prod" in sys.argv
 site = json.loads((ROOT / "site.json").read_text("utf-8"))
 E = html.escape
 
+# 每個 PoniaEmu 正式版的 Release 都附一個 whats-new.json，裡面是「這版新功能」的九國語言文字
+# （app 本身「自動更新顯示更新內容」那個功能用的同一份）。--fetch 時直接抓來用，只取「新功能」
+# 那一段（不要「問題修正」），省掉每次出新版都要手動寫、手動翻九國語言的功夫。
+# 鍵名對照：whats-new.json 用的語言代碼跟網站的不完全一樣（簡體是 "zh"、葡萄牙是 "pt-BR"）。
+WHATSNEW_LANG = {"zh-TW": "zh-TW", "zh-CN": "zh", "en": "en", "es": "es",
+                 "pt": "pt-BR", "ru": "ru", "ja": "ja", "fr": "fr", "de": "de"}
+ZH_CN_FIX = {"核心": "内核"}  # whats-new.json 的簡體字是 PoniaEmu 倉庫自己維護的，跟網站簡體的用詞統一規則對一下
+CHANGELOG = {}  # 語言代碼 -> [{"version","date","html"}...]，新版在前；沒 --fetch 或抓失敗時維持空字典
+
 if "--fetch" in sys.argv:
     # 自動拿 PoniaEmu 最新正式版號，取代 site.json 裡手動維護的版本號（只影響這次建置，不寫回檔案）。
     # 失敗（離線、被限速）時安靜地沿用 site.json 的版本號，不讓建置失敗。
@@ -35,6 +44,50 @@ if "--fetch" in sys.argv:
         print("fetched latest PoniaEmu version: %s" % site["version"])
     except Exception as e:
         print("--fetch failed, using site.json version %s (%s)" % (site["version"], e))
+
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/repos/ponia2026/PoniaEmu/releases?per_page=20",
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            releases = json.load(r)
+        for rr in releases:
+            if rr.get("draft") or rr.get("prerelease"):
+                continue
+            asset = next((a for a in rr.get("assets", []) if a["name"] == "whats-new.json"), None)
+            if not asset:
+                continue  # 這版沒附 whats-new.json（例如 1.0.0，這功能是 1.1.0 才加的），略過
+            with urllib.request.urlopen(asset["browser_download_url"], timeout=20) as r2:
+                wn = json.load(r2)
+            ver, rdate = rr["tag_name"].lstrip("v"), rr["published_at"][:10]
+            for site_code, wn_key in WHATSNEW_LANG.items():
+                text = wn.get(wn_key)
+                if not text:
+                    continue
+                # 檔案格式固定是「#### 新功能\n- ...\n- ...\n\n#### 問題修正\n- ...」，取第一段、只留項目
+                bullets = [l[2:].strip() for l in text.split("\n\n", 1)[0].split("\n")[1:] if l.startswith("- ")]
+                if not bullets:
+                    continue
+                if site_code == "zh-CN":
+                    for a, b in ZH_CN_FIX.items():
+                        bullets = [x.replace(a, b) for x in bullets]
+                items = []
+                for b in bullets:
+                    m = re.match(r"^(.*?[:：])\s*(.*)$", b, re.S)  # 「標籤：說明」→ 標籤加粗
+                    items.append('<li><strong>%s</strong>%s</li>' % (E(m.group(1)), E(m.group(2))) if m else "<li>%s</li>" % E(b))
+                CHANGELOG.setdefault(site_code, []).append({"version": ver, "date": rdate, "html": "".join(items)})
+        print("fetched changelog: %d release(s) with notes" % len(next(iter(CHANGELOG.values()), [])))
+    except Exception as e:
+        print("changelog fetch failed, changelog page will show the fallback text (%s)" % e)
+
+
+def changelog_html(code, latest_only=False):
+    entries = CHANGELOG.get(code)
+    if not entries:
+        return ""
+    if latest_only:
+        return "<ul>%s</ul>" % entries[0]["html"]
+    return "".join('<h2>v%s <span class="muted">(%s)</span></h2><ul>%s</ul>' % (E(e["version"]), E(e["date"]), e["html"]) for e in entries)
 
 
 def parse(text):
@@ -463,6 +516,7 @@ def render(L, url, pg):
     for k, v in site["links"].items():
         body = body.replace("{{link:%s}}" % k, v)
     body = body.replace("{{p}}", L["prefix"]).replace("{{lang}}", L["code"].lower()).replace("{{assetver}}", site_ver)
+    body = body.replace("{{changelog}}", changelog_html(L["code"])).replace("{{changelog_latest}}", changelog_html(L["code"], latest_only=True))
     body = re.sub(r"<!--ad:(\w+)-->", lambda m: ad(m.group(1), ui), body)
 
     if layout == "home":
