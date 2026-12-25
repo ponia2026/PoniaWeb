@@ -20,9 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Must equal PONIAIDENT_REF of the private daily pipeline: the schemas and the puller used
+      # here are then the ones that read the export in production. Change both together.
       - uses: actions/checkout@v4
         with:
           repository: ponia2026/PoniaIdent
+          ref: 7f2240c82ddaf9279b71928e4b85497dc0201245
           path: PoniaIdent
           sparse-checkout: |
             schema
