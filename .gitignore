@@ -4,3 +4,7 @@ preview/
 __pycache__/
 *.pyc
 .cache/
+l3/node_modules/
+l3/.wrangler/
+l3/.dev.vars
+l3/seed/*.local.sql

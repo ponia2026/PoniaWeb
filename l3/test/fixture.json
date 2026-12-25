@@ -1,0 +1,41 @@
+{
+  "schema": "poniaident.l3/1",
+  "batch_id": "0f3c1a2e-8a4b-4c21-9c77-3d1ff50a9b11",
+  "user_id": "u_7F3KQM4T9XB2ND6RVH8J5CPW0Z",
+  "install_id": "5b0f2b7e-2c33-4c0a-8f4e-1a7c9d6b2e10",
+  "client": { "app": "PoniaMDM/0.9.1", "platform": "windows", "locale": "zh-TW" },
+  "consent": { "upload": true, "device": true, "commercial": true },
+  "reports": [
+    {
+      "report_id": "8a1f0c62-3d5e-4b7a-9e21-6c0d4b8f1a33",
+      "observed_at": "2026-12-25T21:04:11+08:00",
+      "romset": "sf2ce",
+      "crc_set_hash": "3f9a1c8e2b7d4a60",
+      "hash_algo": "crc32-sorted-sha256-16@1",
+      "core": "fbneo",
+      "core_hash": "b71e0c44a9d2f358",
+      "core_build": "1.0.0.03",
+      "result": "ok",
+      "first_frame_ms": 812,
+      "frames": 3600,
+      "archive_kind": "zip",
+      "romset_bytes": 4218880,
+      "device": { "cpu": "i7-12700", "gpu": "RTX3060", "os": "Win11 23H2", "ram_gb": 32 },
+      "app": "PoniaMDM/0.9.1"
+    },
+    {
+      "report_id": "c4b2e7d1-9a03-4f66-8b57-2d1e6a90c7f2",
+      "observed_at": "2026-12-25T21:04:39+08:00",
+      "romset": "kof98",
+      "crc_set_hash": "91d5be0c7a2f4418",
+      "hash_algo": "crc32-sorted-sha256-16@1",
+      "core": "fbneo",
+      "core_hash": "",
+      "result": "fail",
+      "fail_stage": "load",
+      "archive_kind": "zip",
+      "romset_bytes": 39845888,
+      "app": "PoniaMDM/0.9.1"
+    }
+  ]
+}

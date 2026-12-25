@@ -1,0 +1,26 @@
+name = "ponia-l3"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "l3.ponia.org", custom_domain = true }]
+
+# Request logs would keep request details at Cloudflare for days; keep them off.
+[observability]
+enabled = false
+
+# Daily cleanup of raw rows and quota buckets (03:00 UTC).
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ponia_l3"
+# Replace with the id printed by `npx wrangler d1 create ponia_l3` before the first deploy.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Per-IP request limit at the edge. Counters live in Cloudflare's rate limiter, never in D1.
+[[ratelimits]]
+name = "IP_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

@@ -1,0 +1,9 @@
+{
+  "name": "ponia-l3",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "wrangler": "4.177.0"
+  }
+}
