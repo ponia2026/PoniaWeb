@@ -47,6 +47,17 @@ if "--fetch" in sys.argv:
 
     try:
         req = urllib.request.Request(
+            "https://api.github.com/repos/ponia2026/PoniaMDM/releases/latest",
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            rel = json.load(r)
+        site["mdm_version"] = rel["tag_name"].lstrip("v")
+        print("fetched latest PoniaMDM version: %s" % site["mdm_version"])
+    except Exception as e:
+        print("--fetch failed for PoniaMDM, using site.json mdm_version %s (%s)" % (site["mdm_version"], e))
+
+    try:
+        req = urllib.request.Request(
             "https://api.github.com/repos/ponia2026/PoniaEmu/releases?per_page=20",
             headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -463,7 +474,7 @@ def lang_redirect_js(L, url):
 
 APPS = {  # product page -> SoftwareApplication data
     "product/poniaemu/": dict(category="GameApplication", os="Android, Linux", version=site["version"], download="emu_releases"),
-    "product/poniamdm/": dict(category="UtilitiesApplication", os="Windows 10, Windows 11", version="1.0.0", download="mdm_releases"),
+    "product/poniamdm/": dict(category="UtilitiesApplication", os="Windows 10, Windows 11", version=site["mdm_version"], download="mdm_releases"),
 }
 
 
@@ -512,7 +523,7 @@ def render(L, url, pg):
     title = meta.get("title", site["name"])
     desc = meta.get("description", L["i18n"]["description"])
     lead = meta.get("lead", "")
-    body = body.replace("{{version}}", site["version"])
+    body = body.replace("{{version}}", site["version"]).replace("{{mdm_version}}", site["mdm_version"])
     for k, v in site["links"].items():
         body = body.replace("{{link:%s}}" % k, v)
     body = body.replace("{{p}}", L["prefix"]).replace("{{lang}}", L["code"].lower()).replace("{{assetver}}", site_ver)

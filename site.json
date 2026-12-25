@@ -2,6 +2,7 @@
   "name": "Ponia",
   "url": "https://ponia.org",
   "version": "1.1.0",
+  "mdm_version": "1.0.0",
   "adsense_client": "",
   "ad_slots": {
     "home_mid": "",
