@@ -30,40 +30,54 @@ WHATSNEW_LANG = {"zh-TW": "zh-TW", "zh-CN": "zh", "en": "en", "es": "es",
 ZH_CN_FIX = {"核心": "内核"}  # the Simplified text in whats-new.json is maintained in the PoniaEmu repository; align its wording with the site's Simplified terminology
 CHANGELOG = {}  # language code -> [{"version","date","html"}...], newest first; stays empty without --fetch or when the download fails
 
-if "--fetch" in sys.argv:
-    # Fetch the latest stable PoniaEmu version, replacing the version kept by hand in site.json (affects this build only; nothing is written back).
-    # On failure (offline, rate-limited) fall back quietly to the version in site.json so the build never fails.
+def is_stable(rel):
+    """A stable release is not a draft, not flagged as a pre-release, and its tag has no suffix: v1.1.0-rc1 is never stable."""
+    return not rel.get("draft") and not rel.get("prerelease") and "-" not in rel["tag_name"]
+
+
+def gh_api(path, timeout=20):
     import urllib.request
+    req = urllib.request.Request(
+        "https://api.github.com/repos/" + path,
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def gh_releases(repo):
+    return gh_api(repo + "/releases?per_page=100")
+
+
+def latest_stable(repo, releases=None):
+    """GitHub's "latest" already leaves out drafts and pre-releases and does not care how many of them pile up;
+    is_stable() then double checks it, and only a failed check falls back to scanning the release list."""
+    rel = gh_api(repo + "/releases/latest")
+    if is_stable(rel):
+        return rel
+    return next(r for r in (releases if releases is not None else gh_releases(repo)) if is_stable(r))
+
+
+if "--fetch" in sys.argv:
+    # Fetch the latest stable version of each product, replacing the versions kept by hand in site.json (affects this build only; nothing is written back).
+    # On failure (offline, rate-limited) fall back quietly to the versions in site.json so the build never fails.
+    import urllib.request
+    releases = []
     try:
-        req = urllib.request.Request(
-            "https://api.github.com/repos/ponia2026/PoniaEmu/releases/latest",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            rel = json.load(r)
-        site["version"] = rel["tag_name"].lstrip("v")
+        releases = gh_releases("ponia2026/PoniaEmu")
+        site["version"] = latest_stable("ponia2026/PoniaEmu", releases)["tag_name"].lstrip("v")
         print("fetched latest PoniaEmu version: %s" % site["version"])
     except Exception as e:
         print("--fetch failed, using site.json version %s (%s)" % (site["version"], e))
 
     try:
-        req = urllib.request.Request(
-            "https://api.github.com/repos/ponia2026/PoniaMDM/releases/latest",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            rel = json.load(r)
-        site["mdm_version"] = rel["tag_name"].lstrip("v")
+        site["mdm_version"] = latest_stable("ponia2026/PoniaMDM")["tag_name"].lstrip("v")
         print("fetched latest PoniaMDM version: %s" % site["mdm_version"])
     except Exception as e:
         print("--fetch failed for PoniaMDM, using site.json mdm_version %s (%s)" % (site["mdm_version"], e))
 
     try:
-        req = urllib.request.Request(
-            "https://api.github.com/repos/ponia2026/PoniaEmu/releases?per_page=20",
-            headers={"Accept": "application/vnd.github+json", "User-Agent": "ponia-build"})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            releases = json.load(r)
         for rr in releases:
-            if rr.get("draft") or rr.get("prerelease"):
+            if not is_stable(rr):
                 continue
             asset = next((a for a in rr.get("assets", []) if a["name"] == "whats-new.json"), None)
             if not asset:

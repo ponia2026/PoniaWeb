@@ -11,9 +11,29 @@
   var repos = {};
   document.querySelectorAll("[data-repo]").forEach(function (el) { repos[el.dataset.repo] = true; });
 
+  /* Stable means: not a draft, not flagged as a pre-release, and a tag without a suffix (v1.1.0-rc1 is never stable). */
+  function stable(r) { return !r.draft && !r.prerelease && String(r.tag_name).indexOf("-") === -1; }
+
+  function api(repo, path) {
+    return fetch("https://api.github.com/repos/" + repo + "/" + path, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  /* GitHub's "latest" already leaves out drafts and pre-releases; the check above guards against a mis-flagged one,
+     and only a failed check falls back to scanning the release list. */
+  function latestStable(repo) {
+    return api(repo, "releases/latest").then(function (rel) {
+      if (stable(rel)) return rel;
+      return api(repo, "releases?per_page=100").then(function (list) {
+        var hit = list.filter(stable)[0];
+        if (!hit) throw new Error("no stable release");
+        return hit;
+      });
+    });
+  }
+
   Object.keys(repos).forEach(function (repo) {
-    fetch("https://api.github.com/repos/" + repo + "/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    latestStable(repo)
       .then(function (rel) {
         document.querySelectorAll('[data-ver="' + repo + '"]').forEach(function (el) {
           var d = (rel.published_at || "").slice(0, 10);
